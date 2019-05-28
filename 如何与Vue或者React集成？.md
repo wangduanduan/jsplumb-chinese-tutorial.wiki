@@ -5,3 +5,28 @@
 问题就出在这里，当jsPlumb和数据驱动的框架一起使用的时候，就会冲突，纠缠到一起。
 
 最好的方案是在jsPlumb和框架之间做一个桥接的中间转换层，尽量不要用框架去操作DOM, DOM完全交给jsPlumb去处理。
+
+仔细想想，也不是不可行。
+
+例如所有节点都保存在Vue数组中。
+
+```js
+data: {
+    nodes: [{
+        id: '1',
+        nextNodeId: 'abc',
+        position: {
+            x: 8,
+            y: 10
+        }
+    },
+    {
+        id: '11',
+        nextNodeId: 'abc',
+        position: {
+            x: 8,
+            y: 10
+        }
+    }]
+}
+```
